@@ -1,0 +1,73 @@
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .order-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .order-card h3 {
+      font-size: 1rem;
+      color: #1e293b;
+      margin: 0 0 0.75rem;
+    }
+
+    .order-card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0.25rem 0;
+    }
+
+    .order-card span {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .empty {
+      color: #64748b;
+      font-size: 1rem;
+      margin-top: 2rem;
+    }
+
+    .loading {
+      color: #64748b;
+      margin-top: 2rem;
+    }
+
+    .fetch-error {
+      color: #dc2626;
+      margin-top: 2rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    nav a {
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }

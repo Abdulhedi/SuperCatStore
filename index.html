@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Form example</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="orders.html">View all orders →</a>
+</nav>
+
+
+  <form id="orderForm">
+
+    <label for="name">Full name</label>
+    <input type="text" id="name" placeholder="John Smith" />
+    <p class="error" id="nameError">Name is required</p>
+
+    <label for="email">Email address</label>
+    <input type="email" id="email" placeholder="john@example.com" />
+    <p class="error" id="emailError">A valid email is required</p>
+
+    <label for="address">Delivery address</label>
+    <input type="text" id="address" placeholder="123 Main Street" />
+    <p class="error" id="addressError">Address is required</p>
+
+    <button type="submit">Send order</button>
+
+    <div class="success" id="successMessage"></div>
+  </form>
+
+  
+
+  
+
+  <script src="scripts.js">
+  </script>
+
+</body>
+</html>

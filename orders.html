@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Orders</title>
+  <link rel="stylesheet" href="orders.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">← Back to order form</a>
+  </nav>
+
+  <h1>All Orders</h1>
+  <p class="subtitle" id="orderCount">Loading...</p>
+
+  <div id="orderList" class="orders-grid"></div>
+
+  <script>
+    const API_URL = "https://localhost:7008/orders";
+
+    async function loadOrders() {
+      const orderList = document.getElementById("orderList");
+      const orderCount = document.getElementById("orderCount");
+
+      try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+          throw new Error("Server returned " + response.status);
+        }
+
+        const orders = await response.json();
+
+        if (orders.length === 0) {
+          orderCount.textContent = "No orders yet.";
+          orderList.innerHTML = "<p class='empty'>Submit an order on the order form page to see it here.</p>";
+          return;
+        }
+
+        orderCount.textContent = orders.length + " order(s) received";
+
+        orderList.innerHTML = orders.map((order, index) => `
+          <div class="order-card">
+            <h3>Order #${index + 1}</h3>
+            <p><span>Name:</span> ${order.name}</p>
+            <p><span>Email:</span> ${order.email}</p>
+            <p><span>Address:</span> ${order.address}</p>
+          </div>
+        `).join("");
+
+      } catch (error) {
+        orderCount.textContent = "";
+        orderList.innerHTML = "<p class='fetch-error'>Could not load orders. Is the API running?</p>";
+        console.error("Fetch error:", error);
+      }
+    }
+
+    loadOrders();
+  </script>
+
+</body>
+</html>
